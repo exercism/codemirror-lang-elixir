@@ -2,10 +2,27 @@
 
 This package implements Elixir language support for the [CodeMirror](https://codemirror.net/) code editor.
 
+## Exercism's fork
+
+This is Exercism's fork of [livebook-dev/codemirror-lang-elixir](https://github.com/livebook-dev/codemirror-lang-elixir), used by the editor on [exercism.org](https://exercism.org).
+Our changes live on the `exercism` branch, which is published as `@exercism/codemirror-lang-elixir`.
+The grammar comes unchanged from [lezer-elixir](https://github.com/livebook-dev/lezer-elixir).
+
+The fork adds autocomplete to `elixir()`:
+
+- Keywords, Kernel functions and snippets for common constructs (`defmodule`, `def`, `case`, `cond`, `with`, `for`, `fn` and others).
+- Standard library modules, and their functions after a dot, such as `Enum.` or `String.`.
+- Names declared in the file: functions, parameters, variables, modules, aliases and module attributes.
+  A variable is offered only after the place it is bound, and only inside its scope.
+- Nothing is offered inside strings, comments or atoms, apart from string interpolation.
+
+`bin/stdlib.exs` generates the standard library lists in `src/stdlib.ts`.
+To rebuild them for a newer Elixir, run it as its comments describe.
+
 ## Installation
 
 ```
-npm install codemirror-lang-elixir
+npm install @exercism/codemirror-lang-elixir
 ```
 
 ## Usage
@@ -13,7 +30,7 @@ npm install codemirror-lang-elixir
 ```javascript
 import { EditorView } from "@codemirror/view";
 import { basicSetup } from "codemirror";
-import { elixir } from "codemirror-lang-elixir";
+import { elixir } from "@exercism/codemirror-lang-elixir";
 
 new EditorView({
   parent: document.querySelector("#editor"),
