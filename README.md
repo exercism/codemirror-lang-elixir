@@ -1,13 +1,14 @@
 # codemirror-lang-elixir
 
-This package implements Elixir language support for the [CodeMirror](https://codemirror.net/) code editor.
-
 ## Exercism's fork
 
-This is Exercism's fork of [livebook-dev/codemirror-lang-elixir](https://github.com/livebook-dev/codemirror-lang-elixir), used by the editor on [exercism.org](https://exercism.org).
-Our changes live on the `exercism` branch, which is published as `@exercism/codemirror-lang-elixir`.
-The grammar comes unchanged from [lezer-elixir](https://github.com/livebook-dev/lezer-elixir).
+This is Exercism's fork of [livebook-dev/codemirror-lang-elixir](https://github.com/livebook-dev/codemirror-lang-elixir).
+Exercism uses it in the Elixir editor on [exercism.org](https://exercism.org).
+It is published on npm as `@exercism/codemirror-lang-elixir`.
+Our changes are on the `exercism` branch, and the `main` branch follows upstream.
+Below this section, the README is upstream's.
 
+The grammar comes unchanged from [lezer-elixir](https://github.com/livebook-dev/lezer-elixir).
 The fork adds autocomplete to `elixir()`:
 
 - Keywords, Kernel functions and snippets for common constructs (`defmodule`, `def`, `case`, `cond`, `with`, `for`, `fn` and others).
@@ -17,7 +18,26 @@ The fork adds autocomplete to `elixir()`:
 - Autocompletion is switched off inside strings, comments and atoms, except inside string interpolation.
 
 `bin/stdlib.exs` generates the standard library lists in `src/stdlib.ts`.
-To rebuild them for a newer Elixir, run it and follow the instructions in its comments.
+To rebuild them for a newer Elixir, run `bin/stdlib.exs` and follow the instructions in its comments.
+
+### Install
+
+```
+npm install @exercism/codemirror-lang-elixir
+```
+
+### Building and testing
+
+Run `npm install`, then `npm run build` to build the package into `dist/`, and `npm test` to run the tests.
+
+### Contributing
+
+Contributions to this fork follow the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+
+---
+
+This package implements Elixir language support for the [CodeMirror](https://codemirror.net/) code editor.
 
 ## Installation
 
@@ -37,10 +57,6 @@ new EditorView({
   extensions: [basicSetup, elixir()],
 });
 ```
-
-## Building and testing
-
-Run `npm install`, then `npm run build` to build the package into `dist/`, and `npm test` to run the tests.
 
 ## License
 
