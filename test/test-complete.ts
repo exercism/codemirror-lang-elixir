@@ -1,5 +1,6 @@
 import ist from "ist";
 import { EditorState } from "@codemirror/state";
+import { ensureSyntaxTree } from "@codemirror/language";
 import {
   CompletionContext,
   CompletionResult,
@@ -16,11 +17,20 @@ import {
 function complete(source: CompletionSource, code: string, explicit = false) {
   const pos = code.indexOf("^");
   const doc = code.slice(0, pos) + code.slice(pos + 1);
-  const state = EditorState.create({ doc, extensions: [elixir()] });
+  const state = parsed(EditorState.create({ doc, extensions: [elixir()] }));
   const result = source(
     new CompletionContext(state, pos, explicit),
   ) as CompletionResult | null;
   return result ? result.options.map((o) => o.label) : null;
+}
+
+// A new state only holds as much of the tree as the parser finished in its
+// time budget, and on a busy machine that can stop part way through the
+// document. Finishing the parse and then updating the state stores the whole
+// tree, so the completion sources see the same tree every time.
+function parsed(state: EditorState) {
+  ensureSyntaxTree(state, state.doc.length, 1e9);
+  return state.update({}).state;
 }
 
 const locals = (code: string, explicit = false) =>

@@ -14,7 +14,12 @@ function errorLine(code: string) {
   return bad < 0 ? null : code.slice(0, bad).split("\n").length;
 }
 
-describe("syntax", () => {
+describe("syntax", function () {
+  // The tests are synchronous, so mocha can't stop one part way through. A
+  // timeout would only check how long the parse took, and on a busy machine
+  // the run over the track's solutions would fail.
+  this.timeout(0);
+
   it("marks function definitions apart from calls", () => {
     const tree = elixirLanguage.parser.parse("def add(a, b), do: sum(a, b)");
     ist(
