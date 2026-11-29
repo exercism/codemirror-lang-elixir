@@ -38,6 +38,10 @@ new EditorView({
 });
 ```
 
+## Building and testing
+
+Run `npm install`, then `npm run build` to build the package into `dist/`, and `npm test` to run the tests.
+
 ## License
 
     Copyright (C) 2024 Dashbit
