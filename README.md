@@ -13,11 +13,11 @@ The fork adds autocomplete to `elixir()`:
 - Keywords, Kernel functions and snippets for common constructs (`defmodule`, `def`, `case`, `cond`, `with`, `for`, `fn` and others).
 - Standard library modules, and their functions after a dot, such as `Enum.` or `String.`.
 - Names declared in the file: functions, parameters, variables, modules, aliases and module attributes.
-  A variable is offered only after the place it is bound, and only inside its scope.
-- Nothing is offered inside strings, comments or atoms, apart from string interpolation.
+  Completion offers a variable after the place where it is bound, within its scope.
+- Autocompletion is switched off inside strings, comments and atoms, except inside string interpolation.
 
 `bin/stdlib.exs` generates the standard library lists in `src/stdlib.ts`.
-To rebuild them for a newer Elixir, run it as its comments describe.
+To rebuild them for a newer Elixir, run it and follow the instructions in its comments.
 
 ## Installation
 
