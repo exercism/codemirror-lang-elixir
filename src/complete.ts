@@ -9,6 +9,7 @@ import {
 import { EditorState, Text } from "@codemirror/state";
 import { NodeWeakMap, SyntaxNode, Tree } from "@lezer/common";
 import { stdlib } from "./stdlib";
+import { onlyAtCursor } from "./typed-word";
 
 /// Snippets for common Elixir constructs.
 export const snippets: readonly Completion[] = [
@@ -496,7 +497,7 @@ export const localCompletionSource: CompletionSource = (context) => {
       if (d.from == word.from) continue;
       if (d.type == "variable" && d.from > word.from) continue;
       if (upper != (d.type == "namespace")) continue;
-      if (seen.has(d.label)) continue;
+      if (seen.has(d.label) || onlyAtCursor(context, d.label)) continue;
       seen.add(d.label);
       options.push({ label: d.label, type: d.type });
     }

@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-elixir",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Elixir language support for the CodeMirror code editor, with autocomplete",
   "license": "Apache-2.0",
   "scripts": {
